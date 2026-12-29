@@ -373,7 +373,7 @@ export default function RoomPage({
     );
   }
 
-  const { room, matches, canEdit, isOwnerOrAdmin } = data;
+  const { room, matches, canEdit, isOwner } = data;
 
   async function handleEliminate(matchId: any, slot: "A" | "B") {
     if (!sessionToken) return;
@@ -475,7 +475,7 @@ export default function RoomPage({
           >
             🔗 Share Link
           </button>
-          {isOwnerOrAdmin && (
+          {isOwner && (
             <button
               onClick={() => setShowInvite(true)}
               className="rounded-xl border border-cyan-500/40 bg-cyan-500/15 text-cyan-300 px-3.5 py-2 text-xs font-semibold"
