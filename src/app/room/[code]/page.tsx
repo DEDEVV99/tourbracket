@@ -373,7 +373,7 @@ export default function RoomPage({
     );
   }
 
-  const { room, matches, canEdit, isOwner } = data;
+  const { room, matches, canEdit, isOwner, editors } = data;
 
   async function handleEliminate(matchId: any, slot: "A" | "B") {
     if (!sessionToken) return;
@@ -665,7 +665,7 @@ export default function RoomPage({
       </div>
 
       {showInvite && (
-        <InviteEditorModal roomId={room._id} onClose={() => setShowInvite(false)} />
+        <InviteEditorModal roomId={room._id} editors={editors} onClose={() => setShowInvite(false)} />
       )}
     </main>
   );
